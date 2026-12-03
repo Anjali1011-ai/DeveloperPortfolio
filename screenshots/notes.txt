@@ -1,0 +1,8 @@
+DEVELOPER PORTFOLIO SCREENSHOTS
+
+1. Linux Commands Output
+2. Shell Script Output
+3. API Response Output
+4. GitHub Repository
+5. Portfolio Website
+6. LinkedIn Profile
