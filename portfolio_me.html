@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anjali.dev | Student Portfolio</title>
+
+    <style>
+        /* 1. BASIC CSS */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;    
+        }  
+        
+        html {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #101828;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        section {
+            padding: 60px 8%;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #101828;
+        }
+
+        .section-intro {
+            color: #667085;
+            margin-bottom: 30px;
+        }
+
+        /* 2. NAVBAR - FLEXBOX */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 18px 8%;
+            background: black;
+            /* #101828 */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+
+        .logo {
+            color: #a7f3d0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 18px;
+        }
+
+        .nav-links a:hover {
+            color: #a7f3d0;
+        }
+
+        /* 3. HERO SECTION */
+        .hero {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            /* background: #101828; */
+            color: white;
+            padding: 80px 8%;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-content .hello {
+            color: black;
+            /* #6ee7b7 */
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: x-large;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: black;
+        }
+
+        .hero h1 span {
+            /* color: #6ee7b7 ; */
+            color: #16a34a;
+        }
+
+        .hero p {
+            color: black;
+            /* #d0d5dd */
+            margin: 20px 0;
+            max-width: 500px;
+            /* background: #052e24; */
+            font-size: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: #10b981;
+            color: #fff;
+            font-weight: bold;
+            margin: 5px 8px 5px 0;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #6ee7b7;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: black;
+            border: 2px solid #667085;
+        }
+
+        .btn-outline:hover {
+            background: #344054;
+            color: white;
+        }
+
+        /* 4. POSITIONING CHALLENGE */
+        .profile {
+            position: relative;
+            width: 220px;
+            height: 350px;
+            border-radius: 50%;
+            background: #d1fae5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 90px;
+            flex-shrink: 0;
+            margin: 0 auto;
+        }
+
+        .profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .badge {
+            position: absolute;
+            bottom: 5px;
+            right: -20px;
+            background: #fbbf24;
+            color: #111827;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* 5. ABOUT SECTION */
+        .about-layout {
+            display: flex;
+            gap: 35px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .quick-facts {
+            flex: 1;
+            min-width: 220px;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #10182810;
+        }
+
+        .quick-facts p {
+            margin: 10px 0;
+        }
+
+        /* 6. SKILLS SECTION */
+        .light-section {
+            background: #ecfdf5;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .card {
+            flex: 1 1 230px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 12px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+            border: 1px solid #e2e8f0;
+
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-color: #16a34a;
+        }
+
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 18px 0 8px;
+        }
+
+        .progress {
+            height: 9px;
+            border-radius: 20px;
+            background: #e4e7ec;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 20px;
+            background: #059669;
+        }
+
+        /* 7. PROJECTS SECTION */
+        .project-number {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: #e0f2fe;
+            color: #075985;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        /* 8. ACHIEVEMENTS SECTION */
+        .timeline {
+            max-width: 800px;
+            margin: 40px auto;
+            border-left: 3px solid #10b981;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px #1018280c;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -35px;
+            top: 24px;
+            width: 15px;
+            height: 15px;
+            background: #10b981;
+            border: 3px solid #f8fafc;
+            border-radius: 50%;
+        }
+
+        /* 9. CONTACT FORM */
+        .contact-layout {
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .contact-form {
+            flex: 2;
+            min-width: 260px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #1018280c;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 6px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d0d5dd;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form button {
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+        }
+
+        /* 10. FOOTER */
+        footer {
+            background: black;
+            /* #101828 */
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+
+        }
+
+        footer p {
+            color: #d0d5dd;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        /* 11. CSS-ONLY MULTI-PAGE NAVIGATION */
+        .page {
+            display: none;
+        }
+
+        #home {
+            display: block;
+        }
+
+        .page:target {
+            display: block;
+            animation: appear 0.3s ease;
+        }
+
+        body:has(.page:target) #home {
+            display: none;
+        }
+
+        body:has(#home:target) #home {
+            display: block;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 12. RESPONSIVE DESIGN */
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .profile {
+                width: 170px;
+                height: 170px;
+                font-size: 70px;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            section {
+                padding: 40px 6%;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR: SAME ON EVERY PAGE -->
+    <header class="navbar">
+        <a href="#home" class="logo">Anjali.dev</a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PAGE 1: HOME -->
+        <div id="home" class="page">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hello">HELLO, WORLD! 👋</div>
+
+                    <h1>I'm Anjali,<br>
+                        <span>a Student Developer.</span>
+                    </h1>
+
+                    <p>
+                        I love coding, designing websites, and exploring new technology. Currently studying Computer
+                        Science with a growing passion for AI and machine learning, I turn creative ideas into real,
+                        working projects, one line of code at a time.
+                    </p>
+
+                    <a href="#projects" class="btn">View My Projects ↗</a>
+                    <a href="#about" class="btn btn-outline">About Me</a>
+                </div>
+
+                <div class="profile">
+                    <img src="anjali.jpeg" alt="My Photo">
+
+                    <span class="badge">Future Coder ✨</span>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">Welcome to My Little Corner of the Internet 🌐</h2>
+                <p class="section-intro">
+                    Pick a path and start exploring.
+                </p>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-icon">🎓</div>
+
+                        <h3>My Story</h3>
+                        <p>Discover my interests, education, and goals.</p>
+                        <br>
+                        <a href="#about" class="btn">Know Me</a>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">💻</div>
+                        <h3>My Work</h3>
+                        <p>Explore websites, games, and creative projects.</p>
+                        <br>
+                        <a href="#projects" class="btn">Explore</a>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🏆</div>
+                        <h3>My Achievements</h3>
+                        <p>See my learning milestones and accomplishments.</p>
+                        <br>
+                        <a href="#achievements" class="btn">View More</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 2: ABOUT -->
+        <div id="about" class="page">
+            <section>
+                <h1 class="section-title">About Me 👋</h1>
+                <p class="section-intro">Get to know the human behind the code (and the bugs). 🐛 </p>
+
+                <div class="about-layout">
+                    <div class="about-text">
+                        <h2>My Story</h2>
+                        <br>
+                        <p>
+                            Hey! I'm Anjali, a Computer Science student who gets way too excited about how technology
+                            works. I started coding because I wanted to build my own websites and games, and now I can't
+                            stop poking at things to see what happens. 🎮
+                        </p>
+                        <br>
+                        <p>
+                            I treat every mistake like a side quest: annoying at first, but you always level up. These
+                            days I'm exploring AI and machine learning, and my goal is to use creativity and tech to
+                            solve real-world problems, one small project at a time.
+                        </p>
+                        <br>
+
+                        <h3>My Hobbies</h3>
+                        <br>
+                        <p>📚 Reading books and learning new things</p>
+                        <p>🎨 Thinking and designing</p>
+                        <p>💻 Coding websites and games</p>
+                        <p>⚽ Playing outdoor games</p>
+                    </div>
+
+                    <div class="quick-facts">
+                        <h3>Quick Facts</h3>
+                        <br>
+                        <p>🎓 <strong>Studying:</strong> BTech CSE AI/ML at KRMU</p>
+                        <p>📍 <strong>City:</strong> Prayagraj, UP</p>
+                        <p>💡 <strong>Interest:</strong> Tech, AI Agents and Tools</p>
+                        <p>🚀 <strong>Dream:</strong> Build an app or product people love</p>
+                        <p>🌱 <strong>Currently:</strong> Learning CSS and Javascript</p>
+                    </div>
+                </div>
+
+                <br><br>
+                <a href="#skills" class="btn">Explore My Skills →</a>
+            </section>
+        </div>
+
+        <!-- PAGE 3: SKILLS -->
+        <div id="skills" class="page">
+            <section>
+                <h1 class="section-title">My Skills 🚀</h1>
+                <p class="section-intro">
+                    Skills unlocked so far, with more loading... ⚡.
+                </p>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-icon">🌐</div>
+                        <h3>HTML</h3>
+
+                        <p>Building the skeleton of every website.</p>
+                        <div class="skill-label">
+                            <span>Legend 👑</span><span>LV.5</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🎨</div>
+                        <h3>CSS</h3>
+                        <p>Adding colors, layouts, spacing, and visual effects.</p>
+                        <div class="skill-label">
+                            <span>Pro ⚔️</span><span>LV.4</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🐍</div>
+                        <h3>Python</h3>
+                        <p>Writing code and scripts and exploring AI</p>
+                        <div class="skill-label">
+                            <span>Explorer 🧭</span><span>LV.3<span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:60%"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🧠</div>
+                        <h3>Problem Solving</h3>
+                        <p>Breaking Big bosses into small fights.</p>
+                        <div class="skill-label">
+                            <span>Explorer 🧭</span><span>LV.3</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:60%"></div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Javascript</h3>
+                        <p>Making pages come alive.</p>
+                        <div class="skill-label">
+                            <span>Rookie 🌱</span><span>LV.1</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:20%"></div>
+                        </div>
+                    </div> -->
+
+                    <!-- <div class="card">
+                        <div class="card-icon">🔢</div>
+                        <h3>NumPy</h3>
+                        <p>Crunching numbers for future AI/ML projects.</p>
+                        <div class="skill-label">
+                            <span>Rookie 🌱</span><span>LV.1</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:20%"></div>
+                        </div>
+                    </div> -->
+                </div>
+
+
+                <br>
+                <p class="section-intro">
+                    Note: Levels go up every time I build and learn something new.
+                </p>
+            </section>
+        </div>
+
+        <!-- PAGE 4: PROJECTS -->
+        <div id="projects" class="page">
+            <section>
+                <h1 class="section-title">My Projects 💻</h1>
+                <p class="section-intro">
+                    Every project is a new opportunity to learn.
+                </p>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-icon">🌐</div>
+                        <span class="project-number">PROJECT 01</span>
+                        <h3>Personal Website</h3>
+                        <p>
+                            A personal website to introduce myself, share my interests,
+                            and display my work, built from scratch with HTML & CSS.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🎮</div>
+                        <span class="project-number">PROJECT 02</span>
+                        <h3>Fun Quiz</h3>
+                        <p>
+                            A quiz concept with questions about science, nature,
+                            tech trivia, and general knowledge. Can you beat my questions?.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Design</span>
+                            <span class="tag">Logic</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🌱</div>
+                        <span class="project-number">PROJECT 03</span>
+                        <h3>TechFest</h3>
+                        <p>
+                            A website that tells you everything about techfest of a college including events and
+                            activities, Fest Schedule with venue and registration form.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">FEST</span>
+                            <span class="tag">College</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">💰</div>
+                        <span class="project-number">PROJECT 04</span>
+                        <h3>My Budget Planner</h3>
+                        <p>
+                            A design concept that helps students understand
+                            savings, spending, and budgeting.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">UI Design</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 5: ACHIEVEMENTS -->
+        <div id="achievements" class="page">
+            <section>
+                <h1 class="section-title">Achievements 🏆</h1>
+                <p class="section-intro">
+                    Celebrating the progress I make along the way.
+                </p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>🌐 Built My First Website</h3>
+                        <p>
+                            Wrote my first HTML and CSS and watched a blank page come alive.
+                        </p>
+                        <small>Milestone 01</small>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>💻 Completed Coding Challenges</h3>
+                        <p>
+                            Practised logical thinking by solving beginner problems.
+                        </p>
+                        <small>Milestone 02</small>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>🎨 Designed My Own Portfolio</h3>
+                        <p>
+                            Learned to arrange content using Flexbox and CSS positioning.
+                        </p>
+                        <small>Milestone 03</small>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>🚀 My Next Goal</h3>
+                        <p>
+                            Build a useful website that solves a real-world problem.
+                        </p>
+                        <small>Loading ...... </small>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 6: CONTACT -->
+        <div id="contact" class="page">
+            <section>
+                <h1 class="section-title">Let's Connect! ✉️</h1>
+                <p class="section-intro">
+                    Got an idea, a question, or just want to talk tech? My inbox is open. 📬
+                </p>
+
+                <div class="contact-layout">
+                    <div class="contact-info">
+                        <h2>Get in Touch</h2>
+                        <br>
+                        <p>📧 anjaliisrivastava10@gmail.com</p>
+                        <p>📍 Uttar Pradesh, India </p>
+                        <p>💡 Open to creative project ideas and collabs</p>
+                        <br>
+                        <p>
+                            I love meeting people who enjoy learning, building, and sharing ideas. Say hi, and I'll
+                            reply as soon as I can!
+                        </p>
+                    </div>
+
+                    <form class="contact-form" action="anjaliisrivastava10@gmail.com" method="post" enctype="text/plain">
+
+                        <h2>Send a Message</h2>
+
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+
+                        <button type="submit" class="btn">Send Message 🚀</button>
+                    </form>
+                </div>
+
+                <br>
+
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <a href="#home" class="logo">Anjali.dev</a>
+            <p>Turning ideas into reality.</p>
+        </div>
+
+        <p>Made with ❤️ using HTML & CSS | © 2026</p>
+
+        <a href="#home">Back to Top ↑</a>
+    </footer>
+
+</body>
+
+</html>
