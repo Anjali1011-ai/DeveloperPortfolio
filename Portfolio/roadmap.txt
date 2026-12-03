@@ -1,0 +1,21 @@
+MY LEARNING ROADMAP
+
+Student Name: Anjali Srivastava
+University: K.R. Mangalam University
+Section: H
+
+YEAR 1
+1. Learn Python Programming
+2. Learn Linux Commands
+3. Learn Git and GitHub
+
+YEAR 2
+1. Learn HTML and CSS
+2. Learn JavaScript
+3. Learn Database Management
+
+YEAR 3
+1. Learn Data Structures
+2. Build Real World Projects
+3. Prepare for Internships
+4. Improve Programming Skills
