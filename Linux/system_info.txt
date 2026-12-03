@@ -1,0 +1,9 @@
+Developer Portfolio
+Linux System Information
+
+Student Name: Anjali Srivastava
+University: K.R. Mangalam University
+Section: H
+
+This folder contains Linux system
+information and command outputs
